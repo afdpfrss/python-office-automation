@@ -1,0 +1,25 @@
+[project]
+name = "office-auto"
+version = "0.1.0"
+description = "事務作業の自動化ツール(ファイル整理・Excel/CSV 集計・PDF 帳票)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Suno12" }]
+dependencies = ["pandas>=2.2", "openpyxl>=3.1", "reportlab>=4.2"]
+
+[project.scripts]
+office-auto = "office_auto.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/office_auto"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

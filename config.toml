@@ -1,0 +1,33 @@
+# office-auto の設定ファイル(TOML)。パスはこのファイルのあるフォルダからの相対パス。
+
+[organize]
+source = "samples/inbox"        # 整理するフォルダ
+dest = "out/organized"          # 振り分け先
+by = "date_type"                # date_type: 年月/種類 | type: 種類 | date: 年月
+date_source = "mtime"           # mtime: 更新日時 | name: ファイル名の日付(2026-01-15 や 20260115)
+on_conflict = "rename"          # 同名ファイルがあるとき rename: 連番を付ける | skip: 何もしない
+move = false                    # false: コピー(元は残す) | true: 移動
+
+[organize.types]
+"書類" = [".pdf", ".docx", ".doc", ".txt"]
+"表計算" = [".xlsx", ".xls", ".csv"]
+"画像" = [".png", ".jpg", ".jpeg", ".gif"]
+"その他" = []                   # どれにも当てはまらないもの(空でよい)
+
+[aggregate]
+input = "samples/sales"
+pattern = "*.xlsx,*.csv"        # カンマ区切り
+output = "out/sales_summary.xlsx"
+
+[aggregate.columns]             # 入力ファイルの列名 → 内部名
+date = "日付"
+store = "店舗"
+product = "商品"
+quantity = "数量"
+unit_price = "単価"
+
+[report]
+input = "out/sales_summary.xlsx"
+output = "out/sales_report.pdf"
+title = "月次売上レポート"
+author = "Suno12 サンプル商店(架空)"
